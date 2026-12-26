@@ -1,0 +1,26 @@
+:root{--bg:#081226;--card:#101f3d;--line:#24375f;--text:#eef3ff;--muted:#a9b8d6;--blue:#2f7bff}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{background:var(--bg);color:var(--text);font:1.05rem/1.75 system-ui,"Segoe UI","Noto Sans Arabic",sans-serif}
+a{color:inherit}:focus-visible{outline:3px solid var(--blue);outline-offset:3px}
+header,main,footer{max-width:68rem;margin-inline:auto;padding-inline:1.25rem}
+header{display:flex;flex-wrap:wrap;gap:1rem;align-items:center;padding-block:1rem;border-bottom:1px solid var(--line)}
+.logo{font-weight:800;font-size:1.4rem;text-decoration:none}
+nav{display:flex;flex-wrap:wrap;gap:1.25rem;margin-inline-start:auto}nav a{text-decoration:none;color:var(--muted)}
+.hero{display:grid;grid-template-columns:1.3fr 1fr;gap:3rem;align-items:center}
+h1{font-size:clamp(2.4rem,7vw,4.5rem);line-height:1.25;margin-bottom:1rem}
+h2{font-size:1.8rem;margin-bottom:1rem}
+section{padding-block:4rem;border-bottom:1px solid var(--line)}
+p,dd{color:var(--muted);max-width:38rem}
+.btn{display:inline-block;margin-top:1.5rem;background:#1557d6;padding:.7rem 1.4rem;border-radius:.5rem;text-decoration:none}
+.phone{max-width:18rem;margin-inline:auto;border:8px solid var(--line);border-radius:2rem;background:var(--card);padding:1.5rem 1rem}
+.phone b,.phone small,.phone strong{display:block}.phone small{color:var(--muted);margin-top:1rem}
+.phone strong{font-size:2rem;color:#7fb0ff}ul{list-style:none}
+.phone li{display:flex;justify-content:space-between;border-top:1px solid var(--line);padding-block:.7rem;font-size:.9rem}
+figcaption{text-align:center;font-size:.85rem;color:var(--muted);margin-top:.75rem}
+dl{columns:2;column-gap:3rem}dl div{break-inside:avoid;border-top:2px solid var(--blue);padding-block:.75rem 1.5rem}dt{font-weight:700}
+ol{padding-inline-start:1.5rem}
+details{border-bottom:1px solid var(--line);padding-block:.8rem}summary{cursor:pointer}
+footer{display:flex;justify-content:space-between;padding-block:2rem}
+@media(max-width:720px){.hero{grid-template-columns:1fr}dl{columns:1}nav{order:3;width:100%}.lang{margin-inline-start:auto}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
