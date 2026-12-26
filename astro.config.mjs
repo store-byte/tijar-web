@@ -1,2 +1,6 @@
 import { defineConfig } from 'astro/config';
-export default defineConfig({ redirects: { '/': '/ar/' } });
+
+export default defineConfig({
+  site: 'https://store-byte.github.io',
+  base: '/tijar-web'
+});
