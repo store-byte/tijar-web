@@ -1,0 +1,23 @@
+---
+import Base from '../layouts/Base.astro';
+import { t, site } from '../i18n/content';
+const { lang } = Astro.props;
+const c = t[lang as 'ar' | 'fr'];
+const ids = ['problem','features','how','faq'];
+const s = c.screen as any[];
+---
+<Base lang={lang} dir={c.dir} title={c.title} desc={c.desc}>
+<header><a class="logo" href={`/${lang}/`}>TIJAR</a>
+<nav>{c.nav.map((n, i) => <a href={`#${ids[i]}`}>{n}</a>)}</nav>
+<a class="lang" href={c.otherHref}>{c.other}</a></header>
+<main>
+<section class="hero"><div><h1>{c.h1}</h1><p>{c.lead}</p><a class="btn" href="#features">{c.cta}</a></div>
+<figure><div class="phone"><b>{s[0]}</b><small>{s[1]} ({c.sample})</small><strong>{s[2]}</strong>
+<ul>{s.slice(3).map(([a, b]) => <li><span>{a}</span><span>{b}</span></li>)}</ul></div><figcaption>{c.note}</figcaption></figure></section>
+<section id="problem"><h2>{c.pTitle}</h2><p>{c.problem}</p></section>
+<section id="features"><h2>{c.fTitle}</h2><dl>{c.features.map(([a, b]) => <div><dt>{a}</dt><dd>{b}</dd></div>)}</dl></section>
+<section id="how"><h2>{c.hTitle}</h2><ol>{c.steps.map(x => <li>{x}</li>)}</ol></section>
+<section id="faq"><h2>{c.qTitle}</h2>{c.faq.map(([q, a]) => <details><summary>{q}</summary><p>{a}</p></details>)}</section>
+</main>
+<footer><span>© TIJAR</span>{site.contactEmail && <a href={`mailto:${site.contactEmail}`}>{c.contact}</a>}</footer>
+</Base>
