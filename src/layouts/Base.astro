@@ -1,0 +1,14 @@
+---
+import '../styles/global.css';
+const { lang, dir, title, desc } = Astro.props;
+---
+<!doctype html>
+<html lang={lang} dir={dir}>
+<head>
+<meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>{title}</title><meta name="description" content={desc} />
+<meta property="og:title" content={title} /><meta property="og:description" content={desc} />
+<link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+</head>
+<body><slot /></body>
+</html>
