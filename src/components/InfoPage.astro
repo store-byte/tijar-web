@@ -1,0 +1,81 @@
+---
+import Base from '../layouts/Base.astro';
+const { lang = 'ar', slug = 'features' } = Astro.props;
+const ar = lang === 'ar';
+const root = ar ? '' : '/fr';
+const pages = [
+  ['features', ar ? 'المميزات' : 'Fonctionnalités'],
+  ['how-it-works', ar ? 'كيف يعمل' : 'Fonctionnement'],
+  ['pricing', ar ? 'الأسعار' : 'Tarifs'],
+  ['about', ar ? 'عن TIJAR' : 'À propos'],
+  ['faq', ar ? 'الأسئلة' : 'FAQ'],
+  ['contact', ar ? 'التواصل' : 'Contact']
+];
+const data = {
+features: {
+title: ar ? 'كل ما يحتاجه محلك، في تصور واحد' : 'Les outils essentiels de votre commerce',
+intro: ar ? 'نبني TIJAR ليجمع العمليات اليومية للتاجر المغربي في تجربة واضحة من الهاتف. الوظائف التالية ضمن خطة التطوير وليست إعلاناً عن توفرها حالياً.' : 'TIJAR vise à réunir les opérations quotidiennes des commerçants marocains dans une expérience mobile claire. Les fonctions ci-dessous sont prévues, pas annoncées comme disponibles.',
+items: ar ? [['01','المنتجات والمخزون','إضافة المنتجات وتنظيمها ومتابعة الكميات والتنبيه عند اقتراب النفاد.'],['02','المبيعات والمشتريات','تسجيل العمليات اليومية وتتبع حركة السلع والمبالغ.'],['03','الزبناء والموردون','حفظ بيانات التعاملات وتنظيم سجل العملاء والموردين.'],['04','الكريدي والديون','متابعة المبالغ المستحقة والتسديدات وسجل كل زبون.'],['05','الفواتير','إعداد فواتير واضحة قابلة للطباعة بصيغة PDF.'],['06','المصاريف والتقارير','تنظيم المصاريف ومراجعة ملخصات النشاط والمداخيل.']] : [['01','Produits et stock','Ajouter les articles, organiser les quantités et repérer les ruptures.'],['02','Ventes et achats','Enregistrer les opérations quotidiennes et suivre les mouvements.'],['03','Clients et fournisseurs','Centraliser les fiches et l’historique des échanges.'],['04','Crédits et dettes','Suivre les montants dus, les règlements et l’historique client.'],['05','Factures','Préparer des factures claires et imprimables en PDF.'],['06','Dépenses et rapports','Organiser les dépenses et consulter les résumés d’activité.']]
+},
+'how-it-works': {
+title: ar ? 'طريقة بسيطة لتسيير يومك التجاري' : 'Un parcours simple au quotidien',
+intro: ar ? 'التجربة التي نعمل عليها تبدأ من إعداد المحل، ثم تسجيل العمليات، وتنتهي بمتابعة أوضح للنشاط. هذا شرح للتصور وليس دليلاً على أن التطبيق متاح حالياً.' : 'Le parcours envisagé commence par la configuration du commerce, continue avec l’enregistrement des opérations et facilite ensuite le suivi. Il s’agit du fonctionnement prévu.',
+items: ar ? [['01','جهّز محلك','أضف المنتجات والكميات والمعلومات الأساسية التي تحتاجها.'],['02','سجّل كل عملية','دوّن المبيعات والمشتريات والمصاريف والديون بطريقة منظمة.'],['03','تابع المخزون','راجع الكميات وحركة المنتجات لتعرف ما يحتاج إلى إعادة التزويد.'],['04','راجع ملخصاتك','استعمل التقارير المقترحة لفهم المداخيل والمصاريف والعمليات.']] : [['01','Configurez votre commerce','Ajoutez les produits, les quantités et les informations essentielles.'],['02','Enregistrez les opérations','Notez ventes, achats, dépenses et crédits de manière organisée.'],['03','Suivez le stock','Consultez les quantités et les mouvements pour anticiper le réapprovisionnement.'],['04','Consultez les résumés','Utilisez les rapports prévus pour mieux comprendre l’activité.']]
+},
+pricing: {
+title: ar ? 'الأسعار؟ نعلن عنها عندما تكون جاهزة' : 'Les tarifs seront annoncés en temps voulu',
+intro: ar ? 'لم يتم تحديد أسعار أو اشتراكات TIJAR بشكل نهائي. لن نعرض أثمنة تقديرية على أنها عروض حقيقية. سننشر تفاصيل الخطط هنا عندما يتم اعتمادها.' : 'Les tarifs et abonnements de TIJAR ne sont pas encore définis. Nous ne présentons pas de prix indicatifs comme des offres réelles.',
+items: ar ? [['01','لا توجد أسعار معلنة','لم يتم اعتماد ثمن شهري أو سنوي حتى الآن.'],['02','لا توجد عملية أداء','هذا الموقع تعريفي ولا يطلب بيانات البطاقة أو الدفع.'],['03','الإعلان الرسمي هنا','سيتم تحديث هذه الصفحة عند تحديد الخطط وشروطها بوضوح.']] : [['01','Aucun tarif publié','Aucun prix mensuel ou annuel n’a été confirmé.'],['02','Aucun paiement ici','Ce site est informatif et ne demande aucune donnée bancaire.'],['03','Les annonces sur cette page','Cette page sera mise à jour lorsque les formules seront définies.']]
+},
+about: {
+title: ar ? 'TIJAR، فكرة لتجارة أكثر تنظيماً' : 'TIJAR, une idée pour un commerce mieux organisé',
+intro: ar ? 'TIJAR مشروع تطبيق قيد التطوير، هدفه مساعدة أصحاب المحلات والتجار الصغار في المغرب على تنظيم العمليات اليومية من الهاتف، دون تعقيد غير ضروري.' : 'TIJAR est un projet d’application en développement. Son objectif est d’aider les petits commerçants au Maroc à organiser leurs opérations quotidiennes depuis leur téléphone.',
+items: ar ? [['01','للتجارة المحلية','نركز على احتياجات المحلات الصغيرة والتجار الذين يريدون أدوات عملية.'],['02','الهاتف أولاً','التجربة مصممة لتكون واضحة وسهلة على شاشة الهاتف.'],['03','بالعربية والفرنسية','نستهدف تجربة متعددة اللغات تراعي العربية والفرنسية والدرهم المغربي.']] : [['01','Le commerce de proximité','Nous nous concentrons sur les besoins concrets des petites boutiques.'],['02','Le mobile d’abord','L’expérience est pensée pour rester claire sur un écran de téléphone.'],['03','Arabe et français','Le projet vise une expérience bilingue adaptée au contexte marocain et au MAD.']]
+},
+faq: {
+title: ar ? 'أسئلة متكررة حول TIJAR' : 'Questions fréquentes sur TIJAR',
+intro: ar ? 'جمعنا هنا أهم الأسئلة حول المشروع. سنحدّث هذه المعلومات كلما تقدم التطوير.' : 'Voici les principales réponses concernant le projet. Ces informations évolueront avec le développement.',
+items: ar ? [['هل التطبيق متاح للتحميل؟','ليس بعد. TIJAR ما زال قيد التطوير ولا يوجد رابط APK رسمي حالياً.'],['هل جميع الوظائف تعمل؟','لا. الوظائف المعروضة ضمن خطة التطوير، ولن نعلن توفرها قبل تنفيذها واختبارها.'],['هل سيكون بالعربية؟','نستهدف دعم العربية والفرنسية مع مراعاة اتجاه الكتابة من اليمين إلى اليسار.'],['هل سيعمل دون إنترنت؟','العمل دون إنترنت والمزامنة من الخصائص المخطط لها وتحتاج إلى اختبار.'],['كم ثمنه؟','لم يتم تحديد الأسعار أو الاشتراكات بعد.']] : [['L’application est-elle disponible ?','Pas encore. TIJAR est en développement et aucun APK officiel n’est proposé.'],['Toutes les fonctions sont-elles actives ?','Non. Les fonctions présentées sont prévues et seront annoncées après réalisation et vérification.'],['L’application sera-t-elle en arabe ?','Le projet vise l’arabe et le français, avec prise en charge du sens RTL.'],['Fonctionnera-t-elle hors ligne ?','Le mode hors ligne et la synchronisation sont prévus et doivent être testés.'],['Quel sera le prix ?','Les tarifs et abonnements ne sont pas encore définis.']]
+},
+contact: {
+title: ar ? 'ابقَ على اطلاع بتطور TIJAR' : 'Suivez l’évolution de TIJAR',
+intro: ar ? 'ما زال المشروع في مرحلة التطوير، ولم نعلن بعد بريداً إلكترونياً أو رقم واتساب رسمياً للدعم. لن نضع وسيلة تواصل غير مؤكدة. ستُحدّث هذه الصفحة فور اعتماد قناة رسمية.' : 'Le projet est encore en développement et aucune adresse e-mail ni aucun numéro WhatsApp officiel de support n’a été annoncé. Nous ne publions pas de coordonnées non vérifiées.',
+items: ar ? [['01','حالة المشروع','TIJAR قيد التطوير، ولا يوجد تحميل رسمي حالياً.'],['02','الأسعار','لم يتم الإعلان عن خطط أو أسعار مؤكدة.'],['03','قناة التواصل','سيتم نشر معلومات التواصل الرسمية هنا عند توفرها.']] : [['01','État du projet','TIJAR est en développement et aucun téléchargement officiel n’est disponible.'],['02','Tarifs','Aucune formule ni aucun tarif confirmé n’a été publié.'],['03','Canal de contact','Les coordonnées officielles seront publiées ici lorsqu’elles seront disponibles.']]
+}
+};
+const page = data[slug] ?? data.features;
+const home = ar ? '/' : '/fr/';
+const canonicalPath = home + slug + '/';
+---
+<Base lang={lang} dir={ar ? 'rtl' : 'ltr'} title={page.title + ' | TIJAR'} desc={page.intro} canonicalPath={canonicalPath}>
+<div class="site-shell info-shell">
+<header class="site-header">
+<a class="brand" href={home}><span class="brand-mark">T</span><span>TIJAR</span></a>
+<button class="menu-toggle" type="button" aria-label={ar ? 'فتح القائمة' : 'Ouvrir le menu'} aria-expanded="false" aria-controls="info-nav"><span></span><span></span></button>
+<nav id="info-nav" class="main-nav"><a href={home}>{ar ? 'الرئيسية' : 'Accueil'}</a>{pages.map(([key,label]) => <a href={root + '/' + key + '/'} aria-current={slug === key ? 'page' : undefined}>{label}</a>)}<a class="language" href={(ar ? '/fr/' : '/') + slug + '/'}>{ar ? 'Français' : 'العربية'}</a></nav>
+</header>
+<main class="info-main section-wrap">
+<div class="section-kicker"><span class="pulse"></span>{ar ? 'مشروع قيد التطوير' : 'Projet en développement'}</div>
+<h1>{page.title}</h1><p class="info-intro">{page.intro}</p>
+<div class="info-grid">{page.items.map(([number,heading,body]) => <article class="info-card"><span class="feature-number">{number}</span><div class="feature-icon">{number}</div><h2>{heading}</h2><p>{body}</p></article>)}</div>
+<a class="button button-primary info-back" href={home}>{ar ? 'العودة للرئيسية' : 'Retour à l’accueil'} <span>↗</span></a>
+</main>
+<footer class="site-footer"><a class="brand footer-brand" href={home}><span class="brand-mark">T</span><span>TIJAR</span></a><p>{ar ? 'مشروع قيد التطوير — المعلومات قابلة للتحديث.' : 'Projet en développement — les informations peuvent évoluer.'}</p><div class="footer-links">{pages.map(([key,label]) => <a href={root + '/' + key + '/'}>{label}</a>)}</div><small>© {new Date().getFullYear()} TIJAR</small></footer>
+</div>
+<script>
+const toggle = document.querySelector('.menu-toggle');
+const nav = document.querySelector('#info-nav');
+toggle?.addEventListener('click', () => { const open = toggle.getAttribute('aria-expanded') === 'true'; toggle.setAttribute('aria-expanded', String(!open)); nav?.classList.toggle('is-open', !open); });
+</script>
+<style>
+.info-main{padding-top:100px;padding-bottom:110px;min-height:70vh}
+.info-main h1{font-size:clamp(36px,5vw,58px);line-height:1.25;letter-spacing:-.04em;max-width:850px;margin:22px 0}
+.info-intro{max-width:820px;color:var(--muted);font-size:16px;line-height:2;margin:0 0 48px}
+.info-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+.info-card{position:relative;min-height:210px;padding:26px;border:1px solid var(--line);border-radius:14px;background:linear-gradient(145deg,#12243a88,#0c1b2b66)}
+.info-card h2{font-size:18px;margin:0 0 10px}.info-card p{font-size:13px;color:var(--muted);line-height:1.9;margin:0}
+.info-card .feature-icon{font-size:12px;font-weight:700}.info-back{margin-top:42px}
+@media(max-width:760px){.info-main{padding-top:70px;padding-bottom:75px}.info-intro{font-size:14px;margin-bottom:32px}.info-grid{grid-template-columns:1fr 1fr;gap:10px}.info-card{padding:18px;min-height:190px}.info-card h2{font-size:15px}.info-card p{font-size:11px}}
+@media(max-width:420px){.info-grid{grid-template-columns:1fr}}
+</style>
+</Base>
