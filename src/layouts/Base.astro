@@ -1,7 +1,7 @@
 ---
 import '../styles/global.css';
 const { lang = 'ar', dir = 'rtl', title = 'TIJAR', desc = 'TIJAR — Gestion commerciale pour les commerces marocains.' } = Astro.props;
-const canonical = new URL(`${import.meta.env.BASE_URL}${lang === 'ar' ? 'ar/' : 'fr/'}`, Astro.site).toString();
+const canonical = new URL(`${import.meta.env.BASE_URL}${lang === 'ar' ? '' : 'fr/'}`, Astro.site).toString();
 ---
 <!doctype html>
 <html lang={lang} dir={dir}>
@@ -12,7 +12,7 @@ const canonical = new URL(`${import.meta.env.BASE_URL}${lang === 'ar' ? 'ar/' : 
   <meta name="description" content={desc} />
   <meta name="robots" content="index,follow,max-image-preview:large" />
   <link rel="canonical" href={canonical} />
-  <link rel="alternate" hreflang="ar" href={new URL(`${import.meta.env.BASE_URL}ar/`, Astro.site)} />
+  <link rel="alternate" hreflang="ar" href={new URL(import.meta.env.BASE_URL, Astro.site)} />
   <link rel="alternate" hreflang="fr" href={new URL(`${import.meta.env.BASE_URL}fr/`, Astro.site)} />
   <link rel="alternate" hreflang="x-default" href={new URL(import.meta.env.BASE_URL, Astro.site)} />
   <title>{title}</title>
