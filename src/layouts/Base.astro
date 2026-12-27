@@ -1,7 +1,11 @@
 ---
 import '../styles/global.css';
-const { lang = 'ar', dir = 'rtl', title = 'TIJAR', desc = 'TIJAR — Gestion commerciale pour les commerces marocains.' } = Astro.props;
-const canonical = new URL(`${import.meta.env.BASE_URL}${lang === 'ar' ? '' : 'fr/'}`, Astro.site).toString();
+const { lang = 'ar', dir = 'rtl', title = 'TIJAR', desc = 'TIJAR — Gestion commerciale pour les commerces marocains.', canonicalPath } = Astro.props;
+const canonical = new URL(canonicalPath ?? (lang === 'ar' ? '/' : '/fr/'), Astro.site).toString();
+const arPath = canonicalPath ? canonicalPath.replace(/^\/fr\//, '/') : '/';
+const frPath = canonicalPath ? '/fr' + arPath : '/fr/';
+const arUrl = new URL(arPath, Astro.site);
+const frUrl = new URL(frPath, Astro.site);
 ---
 <!doctype html>
 <html lang={lang} dir={dir}>
@@ -12,9 +16,9 @@ const canonical = new URL(`${import.meta.env.BASE_URL}${lang === 'ar' ? '' : 'fr
   <meta name="description" content={desc} />
   <meta name="robots" content="index,follow,max-image-preview:large" />
   <link rel="canonical" href={canonical} />
-  <link rel="alternate" hreflang="ar" href={new URL(import.meta.env.BASE_URL, Astro.site)} />
-  <link rel="alternate" hreflang="fr" href={new URL(`${import.meta.env.BASE_URL}fr/`, Astro.site)} />
-  <link rel="alternate" hreflang="x-default" href={new URL(import.meta.env.BASE_URL, Astro.site)} />
+  <link rel="alternate" hreflang="ar" href={arUrl} />
+  <link rel="alternate" hreflang="fr" href={frUrl} />
+  <link rel="alternate" hreflang="x-default" href={arUrl} />
   <title>{title}</title>
   <meta property="og:type" content="website" />
   <meta property="og:site_name" content="TIJAR" />
@@ -22,7 +26,7 @@ const canonical = new URL(`${import.meta.env.BASE_URL}${lang === 'ar' ? '' : 'fr
   <meta property="og:description" content={desc} />
   <meta property="og:url" content={canonical} />
   <meta name="twitter:card" content="summary" />
-  <link rel="icon" href={`${import.meta.env.BASE_URL}favicon.svg`} type="image/svg+xml" />
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
 </head>
 <body><slot /></body>
 </html>
