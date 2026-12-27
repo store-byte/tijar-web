@@ -1,25 +1,154 @@
 ---
 import Base from '../layouts/Base.astro';
-import { t, site } from '../i18n/content';
-const { lang } = Astro.props;
-const c = t[lang as 'ar' | 'fr'];
-const ids = ['problem','features','how','faq'];
-const s = c.screen as any[];
+const { lang = 'ar' } = Astro.props;
+const ar = lang === 'ar';
 const base = import.meta.env.BASE_URL;
-const otherLang = lang === 'ar' ? 'fr' : 'ar';
+const otherLang = ar ? 'fr' : 'ar';
+const copy = ar ? {
+  nav: [['#product','المنتج'],['#features','المميزات'],['#how','كيف يعمل'],['#faq','الأسئلة']],
+  switch: 'Français', eyebrow: 'إدارة تجارية مصممة للمحل المغربي',
+  headline: 'خلي تجارتك\nمنظمة… بلا تعقيد.',
+  lead: 'TIJAR مشروع تطبيق يساعد التاجر المغربي على تنظيم المنتجات والمبيعات والمخزون والديون من الهاتف، بواجهة بسيطة وواضحة.',
+  primary: 'اكتشف كيف يعمل', secondary: 'تابع تطوير المشروع',
+  preview: 'معاينة توضيحية', previewNote: 'هذا نموذج بصري توضيحي، وليس شاشة من تطبيق متاح حالياً.',
+  today: 'ملخص اليوم', sales: 'مبيعات اليوم', stock: 'تنبيهات المخزون', debts: 'ديون الزبناء',
+  salesVal: 'مثال توضيحي', stockVal: 'متابعة الكميات', debtsVal: 'سجل منظم',
+  productTag: 'مصمم للتاجر المغربي', productTitle: 'كل تفاصيل المحل… في مكان واحد.',
+  productText: 'بدل التنقل بين الدفتر والحسابات المتفرقة، الفكرة هي تجمع العمليات اليومية في تجربة واحدة سهلة الاستعمال من الهاتف.',
+  proof: [['واجهة بسيطة','خطوات واضحة بلا تعقيد محاسبي.'],['للتجارة المحلية','احتياجات البقالة والمحلات والتجار الصغار.'],['الدرهم المغربي','تصميم يراعي استعمال MAD في السوق المغربي.']],
+  featureTag: 'ما نعمل على تطويره', featureTitle: 'الأدوات الأساسية لتسيير تجارتك.',
+  featureText: 'هذه هي الوظائف المستهدفة في TIJAR. التطبيق ما زال قيد التطوير، ولن نعرض أي وظيفة على أنها جاهزة قبل إطلاقها والتحقق منها.',
+  features: [
+    ['01','المنتجات والمخزون','تنظيم المنتجات والكميات ومتابعة النقص.'],
+    ['02','المبيعات والمشتريات','تسجيل العمليات اليومية ومعرفة حركة السلع.'],
+    ['03','الزبناء والموردون','ملفات منظمة وسجل للمعاملات.'],
+    ['04','الديون والكريدي','تتبع المبالغ المستحقة والتسديدات.'],
+    ['05','الفواتير','إعداد فواتير قابلة للطباعة بصيغة PDF.'],
+    ['06','المصاريف والتقارير','نظرة أوضح على المداخيل والمصاريف والأداء.']
+  ],
+  howTag: 'طريقة استعمال بسيطة', howTitle: 'من تسجيل العملية إلى رؤية أوضح.',
+  steps: [['01','أضف معلومات محلك','ابدأ بإعداد المنتجات والمخزون والبيانات الأساسية.'],['02','سجّل معاملاتك','دوّن المبيعات والمشتريات والديون بطريقة منظمة.'],['03','راجع وضع تجارتك','استعمل الملخصات والتقارير لمتابعة نشاطك.']],
+  statusTag: 'بكل وضوح', statusTitle: 'TIJAR ما زال قيد التطوير.',
+  statusText: 'نحن نبني المنتج تدريجياً. الموقع يشرح الرؤية والوظائف المستهدفة، لكنه لا يعني أن التطبيق أصبح متاحاً للتحميل أو أن جميع الخصائص تعمل الآن.',
+  statusItems: ['لا يوجد تحميل APK معلن حالياً.','الأسعار والاشتراكات لم يتم تحديدها بعد.','العمل دون إنترنت والمزامنة يحتاجان إلى تنفيذ واختبار.'],
+  faqTag: 'معلومات مهمة', faqTitle: 'أسئلة قبل أن تبدأ.',
+  faq: [['ما هو TIJAR؟','مشروع تطبيق لإدارة العمليات اليومية للمحلات والتجار الصغار من الهاتف.'],['هل التطبيق متاح للتحميل؟','ليس بعد. التطبيق قيد التطوير، ولا يوجد رابط تحميل رسمي حالياً.'],['هل يمكن تتبع ديون الزبناء؟','تتبع الديون من الوظائف المستهدفة في المنتج، وسيتم تأكيد توفرها عند إطلاق نسخة فعلية.'],['هل يعمل بدون إنترنت؟','العمل دون إنترنت والمزامنة من الخصائص المخطط لها، ولا نعلن أنها متاحة قبل اختبارها.'],['كم ثمن الاشتراك؟','لم يتم الإعلان عن أي أسعار أو خطط اشتراك مؤكدة.'],['كيف أتابع المشروع؟','يمكنك زيارة مستودع TIJAR على GitHub لمتابعة التحديثات والتطوير.']],
+  finalTag: 'تجارة منظمة تبدأ بخطوات بسيطة', finalTitle: 'مستقبل أسهل لتسيير محلك.',
+  finalText: 'تابع بناء TIJAR واطّلع على التحديثات الجديدة من المصدر الرسمي للمشروع.',
+  finalCta: 'تابع TIJAR على GitHub', footer: 'مشروع قيد التطوير — المعلومات والوظائف قابلة للتحديث.',
+  product: 'المنتج', featuresNav: 'المميزات', howNav: 'كيف يعمل', faqNav: 'الأسئلة', github: 'GitHub'
+} : {
+  nav: [['#product','Le produit'],['#features','Fonctionnalités'],['#how','Comment ça marche'],['#faq','FAQ']],
+  switch: 'العربية', eyebrow: 'Gestion commerciale pensée pour les commerces marocains',
+  headline: 'Votre commerce,\nplus simple à gérer.',
+  lead: 'TIJAR est un projet d’application qui aide les commerçants marocains à organiser produits, ventes, stock et crédits depuis leur téléphone.',
+  primary: 'Découvrir le fonctionnement', secondary: 'Suivre le projet',
+  preview: 'Aperçu conceptuel', previewNote: 'Illustration conceptuelle, pas une capture d’une application actuellement disponible.',
+  today: 'Résumé du jour', sales: 'Ventes du jour', stock: 'Alertes de stock', debts: 'Crédits clients',
+  salesVal: 'Exemple illustratif', stockVal: 'Suivi des quantités', debtsVal: 'Registre organisé',
+  productTag: 'Pensé pour les commerçants marocains', productTitle: 'Toute votre activité, au même endroit.',
+  productText: 'L’objectif est de réunir les opérations quotidiennes dans une expérience mobile claire, au lieu de passer entre cahiers et notes dispersées.',
+  proof: [['Simple à utiliser','Des étapes claires, sans complexité comptable.'],['Commerce de proximité','Épiceries, boutiques et petits commerçants.'],['Dirham marocain','Une expérience adaptée à l’usage du MAD.']],
+  featureTag: 'Fonctionnalités en développement', featureTitle: 'Les outils essentiels pour votre commerce.',
+  featureText: 'Voici les fonctionnalités visées par TIJAR. Le produit est encore en développement : aucune fonction n’est présentée comme disponible avant sa mise en service et sa vérification.',
+  features: [
+    ['01','Produits et stock','Organisez vos articles et suivez les quantités.'],
+    ['02','Ventes et achats','Enregistrez les opérations et les mouvements de stock.'],
+    ['03','Clients et fournisseurs','Centralisez les fiches et l’historique des échanges.'],
+    ['04','Crédits et dettes','Suivez les montants dus et les règlements.'],
+    ['05','Factures','Préparez des factures imprimables au format PDF.'],
+    ['06','Dépenses et rapports','Obtenez une vision plus claire des revenus et dépenses.']
+  ],
+  howTag: 'Un parcours simple', howTitle: 'De l’opération au suivi de votre activité.',
+  steps: [['01','Configurez votre commerce','Ajoutez vos produits, votre stock et les informations essentielles.'],['02','Enregistrez vos opérations','Notez ventes, achats et crédits de façon organisée.'],['03','Suivez votre activité','Consultez les résumés et rapports pour mieux piloter votre commerce.']],
+  statusTag: 'En toute transparence', statusTitle: 'TIJAR est encore en développement.',
+  statusText: 'Le produit est construit progressivement. Ce site présente la vision et les fonctionnalités prévues ; il ne signifie pas que l’application est téléchargeable ou que toutes les fonctions sont opérationnelles.',
+  statusItems: ['Aucun APK n’est annoncé actuellement.','Les prix et abonnements ne sont pas encore définis.','Le mode hors ligne et la synchronisation doivent être développés et testés.'],
+  faqTag: 'À savoir', faqTitle: 'Les réponses à vos questions.',
+  faq: [['Qu’est-ce que TIJAR ?','Un projet d’application mobile pour organiser les opérations quotidiennes des petits commerces.'],['L’application est-elle disponible ?','Pas encore. Elle est en développement et aucun lien officiel de téléchargement n’est disponible.'],['Puis-je suivre les dettes clients ?','Le suivi des crédits fait partie des fonctionnalités prévues. Sa disponibilité sera confirmée avec une version réelle.'],['L’application fonctionne-t-elle hors ligne ?','Le mode hors ligne et la synchronisation sont prévus, mais ne sont pas annoncés comme disponibles avant validation.'],['Quel sera le prix ?','Aucun tarif ni abonnement définitif n’a été annoncé.'],['Comment suivre le projet ?','Consultez le dépôt GitHub officiel de TIJAR pour suivre les évolutions.']],
+  finalTag: 'Une gestion plus claire, étape par étape', finalTitle: 'Construisons un commerce plus simple à gérer.',
+  finalText: 'Suivez le développement de TIJAR et consultez les prochaines mises à jour depuis la source officielle.',
+  finalCta: 'Suivre TIJAR sur GitHub', footer: 'Projet en développement — les informations et fonctionnalités peuvent évoluer.',
+  product: 'Produit', featuresNav: 'Fonctionnalités', howNav: 'Fonctionnement', faqNav: 'FAQ', github: 'GitHub'
+};
 ---
-<Base lang={lang} dir={c.dir} title={c.title} desc={c.desc}>
-<header><a class="logo" href={`${base}${lang}/`}>TIJAR</a>
-<nav>{c.nav.map((n, i) => <a href={`#${ids[i]}`}>{n}</a>)}</nav>
-<a class="lang" href={`${base}${otherLang}/`}>{c.other}</a></header>
-<main>
-<section class="hero"><div><h1>{c.h1}</h1><p>{c.lead}</p><a class="btn" href="#features">{c.cta}</a></div>
-<figure><div class="phone"><b>{s[0]}</b><small>{s[1]} ({c.sample})</small><strong>{s[2]}</strong>
-<ul>{s.slice(3).map(([a, b]) => <li><span>{a}</span><span>{b}</span></li>)}</ul></div><figcaption>{c.note}</figcaption></figure></section>
-<section id="problem"><h2>{c.pTitle}</h2><p>{c.problem}</p></section>
-<section id="features"><h2>{c.fTitle}</h2><dl>{c.features.map(([a, b]) => <div><dt>{a}</dt><dd>{b}</dd></div>)}</dl></section>
-<section id="how"><h2>{c.hTitle}</h2><ol>{c.steps.map(x => <li>{x}</li>)}</ol></section>
-<section id="faq"><h2>{c.qTitle}</h2>{c.faq.map(([q, a]) => <details><summary>{q}</summary><p>{a}</p></details>)}</section>
-</main>
-<footer><span>© TIJAR</span>{site.contactEmail && <a href={`mailto:${site.contactEmail}`}>{c.contact}</a>}</footer>
+<Base lang={lang} dir={ar ? 'rtl' : 'ltr'} title={ar ? 'TIJAR | تجارتك، أسهل' : 'TIJAR | Votre commerce, plus simple'} desc={ar ? 'TIJAR مشروع تطبيق مغربي لتنظيم المبيعات والمخزون والديون من الهاتف. التطبيق قيد التطوير.' : 'TIJAR, un projet d’application marocaine pour organiser ventes, stock et crédits depuis le téléphone. En développement.'}>
+<div class="site-shell">
+  <header class="site-header">
+    <a class="brand" href={base} aria-label="TIJAR — accueil"><span class="brand-mark">T</span><span>TIJAR</span></a>
+    <button class="menu-toggle" type="button" aria-label={ar ? 'فتح القائمة' : 'Ouvrir le menu'} aria-expanded="false" aria-controls="main-nav"><span></span><span></span></button>
+    <nav id="main-nav" class="main-nav" aria-label={ar ? 'التنقل الرئيسي' : 'Navigation principale'}>
+      {copy.nav.map(([href,label]) => <a href={href}>{label}</a>)}
+      <a class="nav-github" href="https://github.com/store-byte/tijar-web" target="_blank" rel="noopener noreferrer">GitHub ↗</a>
+      <a class="language" href={`${base}${otherLang}/`}>{copy.switch}</a>
+    </nav>
+  </header>
+
+  <main>
+    <section class="hero" id="top">
+      <div class="hero-copy">
+        <div class="eyebrow"><span class="pulse"></span>{copy.eyebrow}</div>
+        <h1>{copy.headline.split('\n').map((line,i) => <span>{line}{i === 0 ? <br /> : ''}</span>)}</h1>
+        <p class="hero-lead">{copy.lead}</p>
+        <div class="hero-actions"><a class="button button-primary" href="#how">{copy.primary}<span>↗</span></a><a class="button button-ghost" href="https://github.com/store-byte/tijar-web" target="_blank" rel="noopener noreferrer">{copy.secondary}</a></div>
+        <div class="hero-meta"><span class="meta-dot"></span>{ar ? 'مشروع مغربي قيد التطوير' : 'Projet marocain en développement'} <span class="meta-separator">•</span> MAD</div>
+      </div>
+      <div class="hero-visual" id="product">
+        <div class="visual-glow"></div><div class="visual-orbit orbit-one"></div><div class="visual-orbit orbit-two"></div>
+        <div class="dashboard">
+          <div class="dash-top"><div class="dash-brand"><span class="mini-mark">T</span><b>TIJAR</b></div><span class="dash-status">{copy.preview}</span></div>
+          <div class="dash-greeting"><small>{copy.today}</small><strong>{ar ? 'مرحبا بك في محلك' : 'Bienvenue dans votre commerce'}</strong></div>
+          <div class="sales-card"><div class="sales-icon">↗</div><div><small>{copy.sales}</small><strong>{copy.salesVal}</strong></div><span class="sales-pill">MAD</span></div>
+          <div class="dash-grid"><div class="dash-tile"><span class="tile-icon blue">▦</span><small>{copy.stock}</small><b>{copy.stockVal}</b><div class="tile-line"><i></i></div></div><div class="dash-tile"><span class="tile-icon violet">◷</span><small>{copy.debts}</small><b>{copy.debtsVal}</b><div class="tile-line"><i></i></div></div></div>
+          <div class="dash-bottom"><span class="dash-avatar">T</span><div><b>{ar ? 'مساحة التاجر' : 'Espace commerçant'}</b><small>{ar ? 'معاينة واجهة مقترحة' : 'Aperçu d’interface proposé'}</small></div><span class="dash-arrow">↗</span></div>
+        </div>
+        <div class="float-card float-left"><span class="float-symbol">✓</span><div><b>{ar ? 'كل شيء منظم' : 'Tout est organisé'}</b><small>{ar ? 'تصور لتجربة سهلة' : 'Une expérience simplifiée'}</small></div></div>
+        <div class="float-card float-right"><span class="float-symbol coin">د.م.</span><div><b>MAD</b><small>{ar ? 'الدرهم المغربي' : 'Dirham marocain'}</small></div></div>
+        <p class="visual-caption">{copy.previewNote}</p>
+      </div>
+      <div class="hero-bottom"><span>{ar ? 'مصمم للهاتف أولاً' : 'Pensé mobile-first'}</span><span class="hero-bottom-line"></span><span>{ar ? 'العربية والفرنسية' : 'Arabe & français'}</span><span class="hero-bottom-line"></span><span>{ar ? 'للتجارة المغربية' : 'Commerce marocain'}</span></div>
+    </section>
+
+    <section class="intro-section section-wrap">
+      <div class="section-kicker">{copy.productTag}</div><h2>{copy.productTitle}</h2><p class="section-lead">{copy.productText}</p>
+      <div class="proof-grid">{copy.proof.map(([title,desc],i) => <article class="proof-item"><span class="proof-number">0{i+1}</span><div><h3>{title}</h3><p>{desc}</p></div></article>)}</div>
+    </section>
+
+    <section class="features-section section-wrap" id="features">
+      <div class="section-heading"><div><div class="section-kicker">{copy.featureTag}</div><h2>{copy.featureTitle}</h2></div><p>{copy.featureText}</p></div>
+      <div class="feature-grid">{copy.features.map(([number,title,desc]) => <article class="feature-card"><span class="feature-number">{number}</span><div class="feature-icon">{number === '01' ? '▦' : number === '02' ? '↗' : number === '03' ? '◎' : number === '04' ? '◷' : number === '05' ? '▤' : '⌁'}</div><h3>{title}</h3><p>{desc}</p><span class="feature-status">{ar ? 'ضمن خطة التطوير' : 'Prévu au développement'}</span></article>)}</div>
+    </section>
+
+    <section class="how-section section-wrap" id="how">
+      <div class="section-heading"><div><div class="section-kicker">{copy.howTag}</div><h2>{copy.howTitle}</h2></div></div>
+      <div class="steps-grid">{copy.steps.map(([number,title,desc]) => <article class="step-card"><span class="step-number">{number}</span><div class="step-line"></div><h3>{title}</h3><p>{desc}</p></article>)}</div>
+    </section>
+
+    <section class="status-section section-wrap">
+      <div class="status-panel"><div class="status-mark">i</div><div class="status-copy"><div class="section-kicker">{copy.statusTag}</div><h2>{copy.statusTitle}</h2><p>{copy.statusText}</p><ul>{copy.statusItems.map(item => <li><span>—</span>{item}</li>)}</ul></div><div class="status-stamp"><span></span>{ar ? 'قيد التطوير' : 'En développement'}</div></div>
+    </section>
+
+    <section class="faq-section section-wrap" id="faq">
+      <div class="faq-heading"><div class="section-kicker">{copy.faqTag}</div><h2>{copy.faqTitle}</h2></div>
+      <div class="faq-list">{copy.faq.map(([q,a]) => <details class="faq-item"><summary>{q}<span class="faq-plus">+</span></summary><p>{a}</p></details>)}</div>
+    </section>
+
+    <section class="final-section section-wrap"><div class="final-panel"><div class="final-orb"></div><div class="section-kicker">{copy.finalTag}</div><h2>{copy.finalTitle}</h2><p>{copy.finalText}</p><a class="button button-light" href="https://github.com/store-byte/tijar-web" target="_blank" rel="noopener noreferrer">{copy.finalCta}<span>↗</span></a></div></section>
+  </main>
+
+  <footer class="site-footer"><a class="brand footer-brand" href={base}><span class="brand-mark">T</span><span>TIJAR</span></a><p>{copy.footer}</p><div class="footer-links"><a href="#product">{copy.product}</a><a href="#features">{copy.featuresNav}</a><a href="#how">{copy.howNav}</a><a href="#faq">{copy.faqNav}</a><a href="https://github.com/store-byte/tijar-web" target="_blank" rel="noopener noreferrer">{copy.github} ↗</a></div><small>© {new Date().getFullYear()} TIJAR</small></footer>
+</div>
+<script>
+  const toggle = document.querySelector('.menu-toggle');
+  const nav = document.querySelector('#main-nav');
+  toggle?.addEventListener('click', () => {
+    const open = toggle.getAttribute('aria-expanded') === 'true';
+    toggle.setAttribute('aria-expanded', String(!open));
+    nav?.classList.toggle('is-open', !open);
+  });
+  nav?.querySelectorAll('a').forEach((link) => link.addEventListener('click', () => {
+    toggle?.setAttribute('aria-expanded', 'false');
+    nav.classList.remove('is-open');
+  }));
+</script>
 </Base>
