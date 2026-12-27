@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://store-byte.github.io/tijar-web/sitemap.xml
