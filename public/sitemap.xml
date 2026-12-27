@@ -1,10 +1,87 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">
   <url>
-    <loc>https://store-byte.github.io/tijar-web/</loc>
-    <xhtml:link rel="alternate" hreflang="ar" href="https://store-byte.github.io/tijar-web/"/>
-    <xhtml:link rel="alternate" hreflang="fr" href="https://store-byte.github.io/tijar-web/fr/"/>
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://store-byte.github.io/tijar-web/"/>
+    <loc>https://tijar.opik.net/</loc>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://tijar.opik.net/"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://tijar.opik.net/fr/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://tijar.opik.net/"/>
   </url>
-  <url><loc>https://store-byte.github.io/tijar-web/fr/</loc></url>
+  <url>
+    <loc>https://tijar.opik.net/fr/</loc>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://tijar.opik.net/"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://tijar.opik.net/fr/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://tijar.opik.net/"/>
+  </url>
+  <url>
+    <loc>https://tijar.opik.net/features/</loc>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://tijar.opik.net/features/"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://tijar.opik.net/fr/features/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://tijar.opik.net/features/"/>
+  </url>
+  <url>
+    <loc>https://tijar.opik.net/fr/features/</loc>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://tijar.opik.net/features/"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://tijar.opik.net/fr/features/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://tijar.opik.net/features/"/>
+  </url>
+  <url>
+    <loc>https://tijar.opik.net/how-it-works/</loc>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://tijar.opik.net/how-it-works/"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://tijar.opik.net/fr/how-it-works/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://tijar.opik.net/how-it-works/"/>
+  </url>
+  <url>
+    <loc>https://tijar.opik.net/fr/how-it-works/</loc>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://tijar.opik.net/how-it-works/"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://tijar.opik.net/fr/how-it-works/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://tijar.opik.net/how-it-works/"/>
+  </url>
+  <url>
+    <loc>https://tijar.opik.net/pricing/</loc>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://tijar.opik.net/pricing/"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://tijar.opik.net/fr/pricing/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://tijar.opik.net/pricing/"/>
+  </url>
+  <url>
+    <loc>https://tijar.opik.net/fr/pricing/</loc>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://tijar.opik.net/pricing/"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://tijar.opik.net/fr/pricing/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://tijar.opik.net/pricing/"/>
+  </url>
+  <url>
+    <loc>https://tijar.opik.net/about/</loc>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://tijar.opik.net/about/"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://tijar.opik.net/fr/about/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://tijar.opik.net/about/"/>
+  </url>
+  <url>
+    <loc>https://tijar.opik.net/fr/about/</loc>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://tijar.opik.net/about/"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://tijar.opik.net/fr/about/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://tijar.opik.net/about/"/>
+  </url>
+  <url>
+    <loc>https://tijar.opik.net/faq/</loc>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://tijar.opik.net/faq/"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://tijar.opik.net/fr/faq/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://tijar.opik.net/faq/"/>
+  </url>
+  <url>
+    <loc>https://tijar.opik.net/fr/faq/</loc>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://tijar.opik.net/faq/"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://tijar.opik.net/fr/faq/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://tijar.opik.net/faq/"/>
+  </url>
+  <url>
+    <loc>https://tijar.opik.net/contact/</loc>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://tijar.opik.net/contact/"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://tijar.opik.net/fr/contact/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://tijar.opik.net/contact/"/>
+  </url>
+  <url>
+    <loc>https://tijar.opik.net/fr/contact/</loc>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://tijar.opik.net/contact/"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://tijar.opik.net/fr/contact/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://tijar.opik.net/contact/"/>
+  </url>
 </urlset>
